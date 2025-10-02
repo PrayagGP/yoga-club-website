@@ -1,0 +1,3210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Club NITK - Find Your Inner Peace</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-50: #f0f4ff;
+            --primary-100: #e0e7ff;
+            --primary-200: #c7d2fe;
+            --primary-300: #a5b4fc;
+            --primary-400: #818cf8;
+            --primary-500: #6366f1;
+            --primary-600: #4f46e5;
+            --primary-700: #4338ca;
+            --primary-800: #3730a3;
+            --primary-900: #312e81;
+            
+            --secondary-500: #d946ef;
+            --secondary-600: #c026d3;
+            --secondary-700: #a21caf;
+            
+            --accent-500: #f59e0b;
+            --accent-600: #d97706;
+            
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Particle Background */
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+
+        /* Glass Morphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-logo i {
+            font-size: 2rem;
+            margin-right: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-400), var(--secondary-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-400), var(--secondary-500));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-600), var(--secondary-600));
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: white;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary-600), var(--secondary-600));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(31, 38, 135, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(45deg, var(--primary-500), var(--secondary-500));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Video Section */
+        .video-section {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(31, 38, 135, 0.25);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .video-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        .video-content {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .difficulty-beginner { background: #10b981; color: white; }
+        .difficulty-intermediate { background: #f59e0b; color: white; }
+        .difficulty-advanced { background: #ef4444; color: white; }
+
+        .video-duration {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+        }
+
+        .video-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3000;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid var(--primary-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Video thumbnail hover effects */
+        .video-thumbnail:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumbnail:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Loading state for videos */
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            z-index: 10;
+        }
+
+        /* Team Card Styles */
+        .team-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 25px 50px rgba(31, 38, 135, 0.25), 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .team-card img {
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Loading Overlay for Tutorials */
+        .loading-overlay {
+            display: none;
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .loading-overlay.active {
+            display: block;
+        }
+
+        .loading-overlay .loading-spinner {
+            margin: 0 auto 1rem;
+        }
+
+        /* Small button variant */
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Slider Styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 1rem 0 3rem 0;
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+        
+        @media (min-width: 768px) {
+            .slide {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .slide {
+                flex: 0 0 33.333%;
+                max-width: 33.333%;
+            }
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3rem;
+            height: 3rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slider-nav-prev {
+            left: 1rem;
+        }
+        
+        .slider-nav-next {
+            right: 1rem;
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            gap: 0.5rem;
+        }
+        
+        .slider-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Enhanced form styling */
+        input:focus, textarea:focus, select:focus {
+            outline: none !important;
+            border-color: var(--primary-500) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        input:hover, textarea:hover, select:hover {
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            background: rgba(255, 255, 255, 0.92) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* Custom placeholder styling */
+        input::placeholder, textarea::placeholder {
+            color: #718096 !important;
+            font-weight: 400 !important;
+        }
+
+        /* Enhanced select styling */
+        .select-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #6b7280;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .select-wrapper:hover::after {
+            color: #4f46e5;
+        }
+
+        select {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: none !important;
+        }
+
+        select::-ms-expand {
+            display: none;
+        }
+
+        select option {
+            background: white !important;
+            color: #2d3748 !important;
+            padding: 0.5rem !important;
+            font-weight: 500 !important;
+        }
+
+        select option:checked {
+            background: var(--primary-100) !important;
+            color: var(--primary-800) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particle-bg" id="particleBackground"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loadingSpinner">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass" id="navbar">
+        <div class="nav-content">
+            <a href="#home" class="nav-logo">
+                <div style="display: flex; align-items: center;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%236366f1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23d946ef;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23grad1)' stroke='white' stroke-width='2'/%3E%3Cpath d='M35 65 Q50 45 65 65' stroke='white' stroke-width='3' fill='none'/%3E%3Ccircle cx='50' cy='35' r='8' fill='white'/%3E%3Cpath d='M40 75 Q50 70 60 75' stroke='white' stroke-width='2' fill='none'/%3E%3Ctext x='50' y='25' text-anchor='middle' fill='white' font-family='Arial' font-size='8' font-weight='bold'%3ENITK%3C/text%3E%3C/svg%3E" alt="Yoga Club NITK Logo" style="margin-right: 0.75rem;">
+                    <span style="font-weight: 700; font-size: 1.25rem;">Yoga Club NITK</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#events" class="nav-link" data-section="events">Events</a></li>
+                <li><a href="#webinars" class="nav-link" data-section="webinars">Webinars</a></li>
+                <li><a href="#tutorials" class="nav-link" data-section="tutorials">Tutorials</a></li>
+                <li><a href="#team" class="nav-link" data-section="team">Team</a></li>
+                <li><a href="contact.html" class="nav-link contact-link">
+                    <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                    Contact
+                </a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Authentication Buttons -->
+                <div class="auth-buttons" style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-secondary btn-sm" onclick="showLoginModal()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>
+                        Login
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="showRegisterModal()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>
+                        Register
+                    </button>
+                </div>
+
+                <!-- User Info (hidden by default) -->
+                <div class="user-info" style="display: none; align-items: center; gap: 1rem;">
+                    <div style="display: flex; flex-direction: column; text-align: right;">
+                        <span class="user-name" style="color: white; font-weight: 600; font-size: 0.9rem;">User Name</span>
+                        <span class="user-role" style="color: var(--primary-400); font-size: 0.8rem; display: none;">Role</span>
+                    </div>
+                    <div class="dropdown" style="position: relative;">
+                        <button class="btn btn-secondary btn-sm dropdown-toggle" onclick="toggleUserDropdown()" style="padding: 0.5rem; border-radius: 50%; width: 40px; height: 40px;">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="dropdown-menu" id="userDropdown" style="display: none; position: absolute; right: 0; top: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 0.5rem; padding: 0.5rem; min-width: 150px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                            <a href="#profile" onclick="closeUserDropdown()" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-radius: 0.25rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-user-circle" style="margin-right: 0.5rem;"></i>Profile
+                            </a>
+                            <div class="admin-panel" style="display: none;">
+                                <a href="#admin" onclick="showAdminDashboard(); closeUserDropdown()" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-radius: 0.25rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">
+                                    <i class="fas fa-cog" style="margin-right: 0.5rem;"></i>Admin Dashboard
+                                </a>
+                            </div>
+                            <hr style="margin: 0.5rem 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+                            <a href="#" onclick="authManager.logout(); closeUserDropdown()" style="display: block; padding: 0.5rem; color: #dc2626; text-decoration: none; border-radius: 0.25rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(220,38,38,0.1)'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt" style="margin-right: 0.5rem;"></i>Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Yoga Club NITK</h1>
+            <p class="hero-subtitle">Discover inner peace and balance with the official Yoga Club of NIT Karnataka. Join our vibrant community for workshops, webinars, and transformative yoga experiences.</p>
+            <div class="hero-buttons">
+                <a href="#tutorials" class="btn btn-primary">
+                    <i class="fas fa-play-circle" style="margin-right: 0.5rem;"></i>
+                    Start Learning
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <i class="fas fa-sparkles" style="margin-right: 0.5rem;"></i>
+                    Explore Features
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">Futuristic Yoga Experience</h2>
+            <div class="features-grid">
+                <div class="card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Guidance</h3>
+                    <p class="feature-description">Get personalized yoga recommendations based on your skill level, preferences, and progress tracking.</p>
+                </div>
+                <div class="card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="feature-title">Immersive Experience</h3>
+                    <p class="feature-description">Advanced video player with multiple angles, slow-motion guides, and interactive pose corrections.</p>
+                </div>
+                <div class="card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Progress Analytics</h3>
+                    <p class="feature-description">Track your yoga journey with detailed analytics, achievements, and personalized improvement suggestions.</p>
+                </div>
+                <div class="card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Global Community</h3>
+                    <p class="feature-description">Connect with yogis worldwide through live sessions, challenges, and collaborative meditation practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="slider-container" id="eventsSlider">
+                <div class="slider-wrapper" id="eventsWrapper">
+                    <!-- Events will be loaded dynamically -->
+                </div>
+                <button class="slider-nav slider-nav-prev" id="eventsPrevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav slider-nav-next" id="eventsNextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-dots" id="eventsDots">
+                    <!-- Dots will be generated dynamically -->
+                </div>
+                <div id="eventsLoadingSpinner" class="loading-overlay">
+                    <div class="loading-spinner"></div>
+                    <p style="color: white; margin-top: 1rem; text-align: center;">Loading events...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Webinars Section -->
+    <section class="section video-section" id="webinars">
+        <div class="container">
+            <h2 class="section-title">Live Webinars & Sessions</h2>
+            <div class="slider-container" id="webinarsSlider">
+                <div class="slider-wrapper" id="webinarsWrapper">
+                    <!-- Webinars will be loaded dynamically -->
+                </div>
+                <button class="slider-nav slider-nav-prev" id="webinarsPrevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav slider-nav-next" id="webinarsNextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-dots" id="webinarsDots">
+                    <!-- Dots will be generated dynamically -->
+                </div>
+                <div id="webinarsLoadingSpinner" class="loading-overlay">
+                    <div class="loading-spinner"></div>
+                    <p style="color: white; margin-top: 1rem; text-align: center;">Loading webinars...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section class="section video-section" id="tutorials">
+        <div class="container">
+            <h2 class="section-title">Interactive Yoga Tutorials</h2>
+            
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-overlay">
+                <div class="loading-spinner"></div>
+                <p style="color: white; margin-top: 1rem; text-align: center;">Loading yoga tutorials...</p>
+            </div>
+            
+            <div class="video-grid" id="videoGrid">
+                <!-- Videos will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section" id="team">
+        <div class="container">
+            <h2 class="section-title">Our Team</h2>
+            
+            <!-- Core Members -->
+            <div style="margin-bottom: 4rem;">
+                <h3 style="font-size: 2rem; font-weight: 600; text-align: center; margin-bottom: 2rem; color: white;">Club Core Members</h3>
+                <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" alt="Priya Sharma" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Priya Sharma</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Club President</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Leading the club with passion for holistic wellness and organizing transformative yoga experiences for the NITK community.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Arjun Patel" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Arjun Patel</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Vice President</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Coordinating events and workshops while focusing on advanced yoga practices and meditation techniques.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" alt="Sneha Reddy" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Sneha Reddy</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Secretary</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Managing club communications and member engagement while specializing in restorative yoga and mindfulness practices.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="Rohit Kumar" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Rohit Kumar</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Treasurer</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Handling club finances and budget planning while promoting power yoga and strength-building practices.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=150&h=150&fit=crop&crop=face" alt="Kavya Nair" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Kavya Nair</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Events Coordinator</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Organizing workshops and retreats while focusing on yoga philosophy and spiritual practices.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-500), var(--secondary-500)); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" alt="Vikram Singh" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Vikram Singh</h4>
+                            <p style="color: var(--primary-400); font-weight: 500; margin-bottom: 1rem;">Instructor Coordinator</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Coordinating with external instructors and managing class schedules while specializing in Ashtanga yoga.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Developers -->
+            <div>
+                <h3 style="font-size: 2rem; font-weight: 600; text-align: center; margin-bottom: 2rem; color: white;">Website Developers</h3>
+                <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, #10b981, #3b82f6); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop&crop=face" alt="Aditya Krishnan" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Aditya Krishnan</h4>
+                            <p style="color: #10b981; font-weight: 500; margin-bottom: 1rem;">Lead Developer</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Full-stack developer specializing in React, Node.js, and modern web technologies. Building seamless digital experiences.</p>
+                            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.5rem;">
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-github"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, #8b5cf6, #ec4899); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face" alt="Meera Gupta" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Meera Gupta</h4>
+                            <p style="color: #8b5cf6; font-weight: 500; margin-bottom: 1rem;">Frontend Developer</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">UI/UX specialist creating beautiful and intuitive user interfaces with expertise in modern CSS and JavaScript frameworks.</p>
+                            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.5rem;">
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-github"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#f56565'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-dribbble"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card card">
+                        <div style="text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, #f59e0b, #ef4444); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&crop=face" alt="Karthik Menon" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <h4 style="color: white; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Karthik Menon</h4>
+                            <p style="color: #f59e0b; font-weight: 500; margin-bottom: 1rem;">Backend Developer</p>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">Backend architect focused on scalable APIs, database optimization, and cloud deployment solutions.</p>
+                            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.5rem;">
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-github"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" style="color: rgba(255,255,255,0.6); font-size: 1.2rem; transition: color 0.3s;" onmouseover="this.style.color='#ff4500'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="fab fa-stack-overflow"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Video Tutorial</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Registration Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="eventModalTitle">Event Registration</h3>
+                <button class="modal-close" id="eventModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="eventRegistrationForm">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Full Name</label>
+                        <input type="text" id="eventName" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your full name">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Email</label>
+                        <input type="email" id="eventEmail" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your email address">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Phone Number</label>
+                        <input type="tel" id="eventPhone" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your phone number">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Experience Level</label>
+                        <div class="select-wrapper">
+                            <select id="eventLevel" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease; cursor: pointer; padding-right: 2.5rem;">
+                                <option value="" style="background: white; color: #2d3748;">Select your level</option>
+                                <option value="beginner" style="background: white; color: #2d3748;">Beginner</option>
+                                <option value="intermediate" style="background: white; color: #2d3748;">Intermediate</option>
+                                <option value="advanced" style="background: white; color: #2d3748;">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Special Requirements (Optional)</label>
+                        <textarea id="eventRequirements" rows="3" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); resize: vertical; font-weight: 500; transition: all 0.3s ease;" placeholder="Any dietary restrictions, accessibility needs, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-calendar-check" style="margin-right: 0.5rem;"></i>
+                        Register for Event
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Webinar Registration Modal -->
+    <div class="modal" id="webinarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="webinarModalTitle">Webinar Registration</h3>
+                <button class="modal-close" id="webinarModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="webinarRegistrationForm">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Full Name</label>
+                        <input type="text" id="webinarName" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your full name">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Email</label>
+                        <input type="email" id="webinarEmail" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your email address">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Time Zone</label>
+                        <div class="select-wrapper">
+                            <select id="webinarTimezone" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease; cursor: pointer; padding-right: 2.5rem;">
+                                <option value="" style="background: white; color: #2d3748;">Select your timezone</option>
+                                <option value="IST" style="background: white; color: #2d3748;">IST (Indian Standard Time)</option>
+                                <option value="EST" style="background: white; color: #2d3748;">EST (Eastern Standard Time)</option>
+                                <option value="PST" style="background: white; color: #2d3748;">PST (Pacific Standard Time)</option>
+                                <option value="GMT" style="background: white; color: #2d3748;">GMT (Greenwich Mean Time)</option>
+                                <option value="CET" style="background: white; color: #2d3748;">CET (Central European Time)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; color: white; cursor: pointer; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                            <input type="checkbox" id="webinarReminders" style="margin-right: 0.75rem; width: 18px; height: 18px; accent-color: var(--primary-500);" checked>
+                            Send me email reminders before sessions
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Questions/Topics of Interest (Optional)</label>
+                        <textarea id="webinarQuestions" rows="3" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); resize: vertical; font-weight: 500; transition: all 0.3s ease;" placeholder="Any specific topics you'd like us to cover?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-video" style="margin-right: 0.5rem;"></i>
+                        Register for Webinar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Login to Yoga Club NITK</h3>
+                <button class="modal-close" id="loginModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                        <input type="email" id="loginEmail" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your email">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Password</label>
+                        <input type="password" id="loginPassword" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>
+                        Login
+                    </button>
+                    <div style="text-align: center;">
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Don't have an account?</p>
+                        <button type="button" class="btn btn-secondary" onclick="closeLoginModal(); showRegisterModal();" style="width: 100%;">
+                            <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+                <div id="loginError" style="display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #fca5a5;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Join Yoga Club NITK</h3>
+                <button class="modal-close" id="registerModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Username</label>
+                            <input type="text" id="registerUsername" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Choose a username">
+                        </div>
+                        <div>
+                            <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Full Name</label>
+                            <input type="text" id="registerFullName" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Email</label>
+                        <input type="email" id="registerEmail" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Enter your email">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Password</label>
+                            <input type="password" id="registerPassword" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Create a password">
+                        </div>
+                        <div>
+                            <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Phone (Optional)</label>
+                            <input type="tel" id="registerPhone" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease;" placeholder="Your phone number">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; color: white; margin-bottom: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Experience Level</label>
+                        <div class="select-wrapper">
+                            <select id="registerExperience" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.9); color: #2d3748; backdrop-filter: blur(10px); font-weight: 500; transition: all 0.3s ease; cursor: pointer; padding-right: 2.5rem;">
+                                <option value="beginner" style="background: white; color: #2d3748;">Beginner - New to yoga</option>
+                                <option value="intermediate" style="background: white; color: #2d3748;">Intermediate - Some experience</option>
+                                <option value="advanced" style="background: white; color: #2d3748;">Advanced - Experienced practitioner</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>
+                        Create Account
+                    </button>
+                    <div style="text-align: center;">
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Already have an account?</p>
+                        <button type="button" class="btn btn-secondary" onclick="closeRegisterModal(); showLoginModal();" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>
+                            Login Instead
+                        </button>
+                    </div>
+                </form>
+                <div id="registerError" style="display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #fca5a5;"></div>
+                <div id="registerSuccess" style="display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #86efac;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content" style="max-width: 95%; max-height: 95%;">
+            <div class="modal-header">
+                <h3 class="modal-title">Admin Dashboard</h3>
+                <button class="modal-close" id="adminModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
+                <div id="adminContent">
+                    <div class="admin-tabs" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <button class="admin-tab-btn active" data-tab="stats" style="padding: 0.75rem 1.5rem; background: none; border: none; color: rgba(255,255,255,0.7); font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s;">
+                            <i class="fas fa-chart-bar" style="margin-right: 0.5rem;"></i>Statistics
+                        </button>
+                        <button class="admin-tab-btn" data-tab="events" style="padding: 0.75rem 1.5rem; background: none; border: none; color: rgba(255,255,255,0.7); font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s;">
+                            <i class="fas fa-calendar-plus" style="margin-right: 0.5rem;"></i>Create Event
+                        </button>
+                        <button class="admin-tab-btn" data-tab="webinars" style="padding: 0.75rem 1.5rem; background: none; border: none; color: rgba(255,255,255,0.7); font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s;">
+                            <i class="fas fa-video" style="margin-right: 0.5rem;"></i>Create Webinar
+                        </button>
+                        <button class="admin-tab-btn" data-tab="registrations" style="padding: 0.75rem 1.5rem; background: none; border: none; color: rgba(255,255,255,0.7); font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">
+                            <i class="fas fa-users" style="margin-right: 0.5rem;"></i>Registrations
+                        </button>
+                        <button class="admin-tab-btn" data-tab="feedback" style="padding: 0.75rem 1.5rem; background: none; border: none; color: rgba(255,255,255,0.7); font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">
+                            <i class="fas fa-comments" style="margin-right: 0.5rem;"></i>Feedback
+                        </button>
+                    </div>
+                    
+                    <div class="admin-tab-content">
+                        <div id="statsTab" class="tab-panel active">
+                            <div class="admin-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                                <!-- Stats cards will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div id="eventsTab" class="tab-panel" style="display: none;">
+                            <form id="createEventForm">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Event Title *</label>
+                                        <input type="text" id="eventTitle" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="Enter event title">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Event Type *</label>
+                                        <select id="eventType" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                            <option value="">Select event type</option>
+                                            <option value="workshop">Workshop</option>
+                                            <option value="retreat">Retreat</option>
+                                            <option value="training">Training</option>
+                                            <option value="seminar">Seminar</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Description *</label>
+                                    <textarea id="eventDescription" required rows="4" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; resize: vertical;" placeholder="Detailed description of the event..."></textarea>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Start Date *</label>
+                                        <input type="date" id="eventStartDate" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">End Date</label>
+                                        <input type="date" id="eventEndDate" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Start Time *</label>
+                                        <input type="time" id="eventStartTime" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">End Time</label>
+                                        <input type="time" id="eventEndTime" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Location *</label>
+                                        <input type="text" id="eventLocation" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="Event venue">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Max Participants *</label>
+                                        <input type="number" id="eventMaxParticipants" required min="1" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="50">
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Registration Fee (₹)</label>
+                                        <input type="number" id="eventFee" min="0" step="0.01" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="0.00">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Status</label>
+                                        <select id="eventStatus" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                            <option value="active">Active</option>
+                                            <option value="inactive">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 2rem;">
+                                    <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Requirements/Notes</label>
+                                    <textarea id="eventRequirements" rows="3" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; resize: vertical;" placeholder="Special requirements, what to bring, prerequisites..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                    <i class="fas fa-calendar-plus" style="margin-right: 0.5rem;"></i>
+                                    Create Event
+                                </button>
+                                
+                                <div id="eventCreateError" style="display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #fca5a5;"></div>
+                                <div id="eventCreateSuccess" style="display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #86efac;"></div>
+                            </form>
+                        </div>
+                        
+                        <div id="webinarsTab" class="tab-panel" style="display: none;">
+                            <form id="createWebinarForm">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Webinar Title *</label>
+                                        <input type="text" id="webinarTitle" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="Enter webinar title">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Webinar Type *</label>
+                                        <select id="webinarType" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                            <option value="">Select webinar type</option>
+                                            <option value="live">Live Session</option>
+                                            <option value="recorded">Recorded Session</option>
+                                            <option value="series">Series</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Description *</label>
+                                    <textarea id="webinarDescription" required rows="4" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; resize: vertical;" placeholder="Detailed description of the webinar..."></textarea>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Session Date *</label>
+                                        <input type="date" id="webinarDate" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Session Time *</label>
+                                        <input type="time" id="webinarTime" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Duration (minutes) *</label>
+                                        <input type="number" id="webinarDuration" required min="15" step="5" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="60">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Timezone</label>
+                                        <select id="webinarTimezone" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                            <option value="IST">IST (Indian Standard Time)</option>
+                                            <option value="EST">EST (Eastern Standard Time)</option>
+                                            <option value="PST">PST (Pacific Standard Time)</option>
+                                            <option value="GMT">GMT (Greenwich Mean Time)</option>
+                                            <option value="CET">CET (Central European Time)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Meeting Link</label>
+                                        <input type="url" id="webinarMeetingLink" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="https://meet.google.com/...">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Max Participants *</label>
+                                        <input type="number" id="webinarMaxParticipants" required min="1" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="100">
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Instructor Name *</label>
+                                        <input type="text" id="webinarInstructor" required style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;" placeholder="Instructor name">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Status</label>
+                                        <select id="webinarStatus" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                                            <option value="scheduled">Scheduled</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 2rem;">
+                                    <label style="display: block; color: white; margin-bottom: 0.5rem; font-weight: 500;">Instructor Bio</label>
+                                    <textarea id="webinarInstructorBio" rows="3" style="width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; resize: vertical;" placeholder="Brief bio of the instructor..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                    <i class="fas fa-video" style="margin-right: 0.5rem;"></i>
+                                    Create Webinar
+                                </button>
+                                
+                                <div id="webinarCreateError" style="display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #fca5a5;"></div>
+                                <div id="webinarCreateSuccess" style="display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #86efac;"></div>
+                            </form>
+                        </div>
+                        
+                        <div id="registrationsTab" class="tab-panel" style="display: none;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center;">
+                                <h4 style="color: white; margin: 0;">Registration Management</h4>
+                                <button class="btn btn-secondary btn-sm" onclick="refreshRegistrations()">
+                                    <i class="fas fa-refresh" style="margin-right: 0.5rem;"></i>Refresh
+                                </button>
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                    <button class="admin-filter-btn active" data-filter="all" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: white; cursor: pointer;">All</button>
+                                    <button class="admin-filter-btn" data-filter="events" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">Events</button>
+                                    <button class="admin-filter-btn" data-filter="webinars" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">Webinars</button>
+                                </div>
+                            </div>
+                            
+                            <div id="registrationsList" style="max-height: 500px; overflow-y: auto;">
+                                <div class="loading-message" style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>
+                                    Loading registrations...
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="feedbackTab" class="tab-panel" style="display: none;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center; flex-wrap: wrap;">
+                                <h4 style="color: white; margin: 0;">Feedback Management</h4>
+                                <button class="btn btn-secondary btn-sm" onclick="refreshFeedback()">
+                                    <i class="fas fa-refresh" style="margin-right: 0.5rem;"></i>Refresh
+                                </button>
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                                    <button class="feedback-filter-btn active" data-filter="all" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: white; cursor: pointer;">All</button>
+                                    <button class="feedback-filter-btn" data-filter="new" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">New</button>
+                                    <button class="feedback-filter-btn" data-filter="high" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">High Priority</button>
+                                    <button class="feedback-filter-btn" data-filter="complaint" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">Complaints</button>
+                                    <button class="feedback-filter-btn" data-filter="resolved" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; color: rgba(255,255,255,0.7); cursor: pointer;">Resolved</button>
+                                </div>
+                            </div>
+                            
+                            <div id="feedbackList" style="max-height: 600px; overflow-y: auto;">
+                                <div class="loading-message" style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>
+                                    Loading feedback...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Authentication JavaScript -->
+    <script src="js/auth.js"></script>
+
+    <script>
+        // Slider Class
+        class Slider {
+            constructor(containerId, options = {}) {
+                this.container = document.getElementById(containerId);
+                this.wrapper = document.getElementById(options.wrapper);
+                this.prevBtn = document.getElementById(options.prevBtn);
+                this.nextBtn = document.getElementById(options.nextBtn);
+                this.dotsContainer = document.getElementById(options.dotsContainer);
+                
+                this.currentIndex = 0;
+                this.slidesPerView = this.getSlidesPerView();
+                this.totalSlides = 0;
+                this.autoSlideInterval = null;
+                
+                this.init();
+            }
+            
+            init() {
+                if (this.prevBtn && this.nextBtn) {
+                    this.prevBtn.addEventListener('click', () => this.prev());
+                    this.nextBtn.addEventListener('click', () => this.next());
+                }
+                
+                window.addEventListener('resize', () => {
+                    this.slidesPerView = this.getSlidesPerView();
+                    this.updateSlider();
+                    this.updateDots();
+                });
+                
+                // Touch events for mobile
+                this.setupTouchEvents();
+                
+                // Auto-slide every 5 seconds
+                this.startAutoSlide();
+                
+                // Pause auto-slide on hover
+                if (this.container) {
+                    this.container.addEventListener('mouseenter', () => this.stopAutoSlide());
+                    this.container.addEventListener('mouseleave', () => this.startAutoSlide());
+                }
+            }
+            
+            getSlidesPerView() {
+                const width = window.innerWidth;
+                if (width >= 1200) return 3;
+                if (width >= 768) return 2;
+                return 1;
+            }
+            
+            setupTouchEvents() {
+                let startX = 0;
+                let endX = 0;
+                
+                if (this.wrapper) {
+                    this.wrapper.addEventListener('touchstart', (e) => {
+                        startX = e.touches[0].clientX;
+                        this.stopAutoSlide();
+                    });
+                    
+                    this.wrapper.addEventListener('touchend', (e) => {
+                        endX = e.changedTouches[0].clientX;
+                        const diff = startX - endX;
+                        
+                        if (Math.abs(diff) > 50) {
+                            if (diff > 0) {
+                                this.next();
+                            } else {
+                                this.prev();
+                            }
+                        }
+                        
+                        this.startAutoSlide();
+                    });
+                }
+            }
+            
+            prev() {
+                this.currentIndex = Math.max(0, this.currentIndex - 1);
+                this.updateSlider();
+                this.updateDots();
+            }
+            
+            next() {
+                const maxIndex = Math.max(0, this.totalSlides - this.slidesPerView);
+                this.currentIndex = Math.min(maxIndex, this.currentIndex + 1);
+                this.updateSlider();
+                this.updateDots();
+            }
+            
+            goTo(index) {
+                const maxIndex = Math.max(0, this.totalSlides - this.slidesPerView);
+                this.currentIndex = Math.min(maxIndex, Math.max(0, index));
+                this.updateSlider();
+                this.updateDots();
+            }
+            
+            updateSlider() {
+                if (!this.wrapper) return;
+                
+                const translateX = -(this.currentIndex * (100 / this.slidesPerView));
+                this.wrapper.style.transform = `translateX(${translateX}%)`;
+                
+                // Update navigation buttons
+                if (this.prevBtn) {
+                    this.prevBtn.style.opacity = this.currentIndex === 0 ? '0.5' : '1';
+                    this.prevBtn.style.pointerEvents = this.currentIndex === 0 ? 'none' : 'auto';
+                }
+                
+                if (this.nextBtn) {
+                    const maxIndex = Math.max(0, this.totalSlides - this.slidesPerView);
+                    this.nextBtn.style.opacity = this.currentIndex >= maxIndex ? '0.5' : '1';
+                    this.nextBtn.style.pointerEvents = this.currentIndex >= maxIndex ? 'none' : 'auto';
+                }
+            }
+            
+            updateDots() {
+                if (!this.dotsContainer) return;
+                
+                const maxIndex = Math.max(0, this.totalSlides - this.slidesPerView);
+                const totalDots = maxIndex + 1;
+                
+                this.dotsContainer.innerHTML = '';
+                
+                for (let i = 0; i < totalDots; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `slider-dot ${i === this.currentIndex ? 'active' : ''}`;
+                    dot.addEventListener('click', () => this.goTo(i));
+                    this.dotsContainer.appendChild(dot);
+                }
+            }
+            
+            addSlide(slideElement) {
+                if (!this.wrapper) return;
+                
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.appendChild(slideElement);
+                
+                this.wrapper.appendChild(slide);
+                this.totalSlides++;
+                
+                this.updateSlider();
+                this.updateDots();
+            }
+            
+            clearSlides() {
+                if (!this.wrapper) return;
+                
+                this.wrapper.innerHTML = '';
+                this.totalSlides = 0;
+                this.currentIndex = 0;
+                
+                this.updateSlider();
+                this.updateDots();
+            }
+            
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.autoSlideInterval = setInterval(() => {
+                    const maxIndex = Math.max(0, this.totalSlides - this.slidesPerView);
+                    if (this.currentIndex >= maxIndex) {
+                        this.currentIndex = 0;
+                    } else {
+                        this.currentIndex++;
+                    }
+                    this.updateSlider();
+                    this.updateDots();
+                }, 5000);
+            }
+            
+            stopAutoSlide() {
+                if (this.autoSlideInterval) {
+                    clearInterval(this.autoSlideInterval);
+                    this.autoSlideInterval = null;
+                }
+            }
+        }
+        
+        // Initialize the application
+        class ModernYogaApp {
+            constructor() {
+                this.videos = [
+                    {
+                        id: 1,
+                        title: "Morning Yoga Flow for Beginners",
+                        videoId: "v7AYKMP6rOE",
+                        difficulty: "beginner",
+                        duration: "20 minutes",
+                        description: "Perfect morning routine to awaken your body and mind with gentle flows and breathing exercises."
+                    },
+                    {
+                        id: 2,
+                        title: "Power Yoga for Strength",
+                        videoId: "4pKly2JojMw",
+                        difficulty: "intermediate",
+                        duration: "35 minutes",
+                        description: "Dynamic sequences to build strength, flexibility, and endurance through challenging poses."
+                    },
+                    {
+                        id: 3,
+                        title: "Yoga for Balance and Focus",
+                        videoId: "hJbRpHZr_d0",
+                        difficulty: "intermediate",
+                        duration: "25 minutes",
+                        description: "Improve your balance and concentration with various standing poses and mindful transitions."
+                    },
+                    {
+                        id: 4,
+                        title: "Meditation and Breathing Techniques",
+                        videoId: "aEqlQvczMJQ",
+                        difficulty: "beginner",
+                        duration: "15 minutes",
+                        description: "Learn fundamental breathing techniques and meditation practices for inner peace."
+                    },
+                    {
+                        id: 5,
+                        title: "Heart Opening Yoga Flow",
+                        videoId: "UEEsdXn8oG8",
+                        difficulty: "intermediate",
+                        duration: "30 minutes",
+                        description: "Open your heart chakra with backbends and chest opening poses for emotional release."
+                    },
+                    {
+                        id: 6,
+                        title: "Full Body Stretch for Flexibility",
+                        videoId: "L_xrDAtykMI",
+                        difficulty: "beginner",
+                        duration: "40 minutes",
+                        description: "Gentle stretching sequence to improve flexibility and release muscle tension."
+                    },
+                    {
+                        id: 7,
+                        title: "Advanced Arm Balances Tutorial",
+                        videoId: "JUC5hBSVOWw",
+                        difficulty: "advanced",
+                        duration: "45 minutes",
+                        description: "Challenge yourself with advanced arm balances and strength-building sequences."
+                    },
+                    {
+                        id: 8,
+                        title: "Bedtime Yoga for Better Sleep",
+                        videoId: "BiWnaZ2GcSo",
+                        difficulty: "beginner",
+                        duration: "25 minutes",
+                        description: "Wind down your day with gentle, restorative poses for better sleep and relaxation."
+                    }
+                ];
+                
+                this.init();
+            }
+
+            init() {
+                this.createParticles();
+                this.setupNavigation();
+                this.setupMobileMenu();
+                this.loadVideos();
+                this.loadEvents();
+                this.loadWebinars();
+                this.setupModal();
+                this.setupEventRegistration();
+                this.setupWebinarRegistration();
+                this.setupAuthForms();
+                this.setupScrollEffects();
+                this.setupSliders();
+            }
+
+            createParticles() {
+                const particleContainer = document.getElementById('particleBackground');
+                const particleCount = 50;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Random size and position
+                    const size = Math.random() * 4 + 2;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    
+                    // Random animation delay
+                    particle.style.animationDelay = Math.random() * 6 + 's';
+                    particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                    
+                    particleContainer.appendChild(particle);
+                }
+            }
+
+            setupNavigation() {
+                const navLinks = document.querySelectorAll('.nav-link:not(.contact-link)');
+                
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                        
+                        // Update active link
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    });
+                });
+                
+                // Handle contact link separately
+                const contactLink = document.querySelector('.contact-link');
+                if (contactLink) {
+                    contactLink.addEventListener('click', (e) => {
+                        // Don't prevent default - let it navigate to contact.html
+                        // The href="contact.html" will work normally
+                    });
+                }
+            }
+
+            setupMobileMenu() {
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const navMenu = document.getElementById('navMenu');
+                
+                mobileMenuBtn.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.className = navMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+                });
+            }
+
+            loadVideos() {
+                const videoGrid = document.getElementById('videoGrid');
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                
+                // Show loading (with null check)
+                if (loadingSpinner) {
+                    loadingSpinner.classList.add('active');
+                }
+                
+                // Simulate loading time
+                setTimeout(() => {
+                    if (videoGrid) {
+                        videoGrid.innerHTML = '';
+                        
+                        this.videos.forEach(video => {
+                            const videoCard = this.createVideoCard(video);
+                            videoGrid.appendChild(videoCard);
+                        });
+                    }
+                    
+                    // Hide loading (with null check)
+                    if (loadingSpinner) {
+                        loadingSpinner.classList.remove('active');
+                    }
+                }, 1000);
+            }
+
+            createVideoCard(video) {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                
+                // Create a thumbnail-based approach that loads iframe on demand
+                card.innerHTML = `
+                    <div class="video-container" data-video-id="${video.videoId}">
+                        <div class="video-thumbnail" style="position: relative; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(212, 70, 239, 0.1)); display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="app.loadVideoIframe(this, '${video.videoId}')">
+                            <img src="https://img.youtube.com/vi/${video.videoId}/maxresdefault.jpg" 
+                                 alt="${video.title}" 
+                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 1rem 1rem 0 0;"
+                                 onerror="this.src='https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg'">
+                            <div class="play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="fas fa-play" style="color: white; font-size: 20px; margin-left: 3px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <span class="difficulty-badge difficulty-${video.difficulty}">${video.difficulty}</span>
+                            <span class="video-duration">${video.duration}</span>
+                        </div>
+                        <p class="video-description">${video.description}</p>
+                        <button class="btn btn-primary btn-sm" onclick="app.openVideoDetails(${video.id})" style="margin-top: 1rem;">
+                            <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+                            View Details
+                        </button>
+                    </div>
+                `;
+                
+                return card;
+            }
+
+            loadVideoIframe(thumbnailElement, videoId) {
+                const container = thumbnailElement.parentElement;
+                
+                // Show loading state
+                container.innerHTML = `
+                    <div style="position: relative; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                `;
+                
+                // Load iframe after a brief delay to show loading
+                setTimeout(() => {
+                    container.innerHTML = `
+                        <iframe class="video-iframe" 
+                                src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&fs=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1" 
+                                title="Yoga Tutorial"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                                onload="this.style.opacity='1'"
+                                style="opacity: 0; transition: opacity 0.3s ease;">
+                        </iframe>
+                    `;
+                }, 500);
+            }
+
+            openVideoDetails(videoId) {
+                const video = this.videos.find(v => v.id === videoId);
+                if (!video) return;
+                
+                const modal = document.getElementById('videoModal');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalBody = document.getElementById('modalBody');
+                
+                modalTitle.textContent = video.title;
+                modalBody.innerHTML = `
+                    <div class="video-container" style="margin-bottom: 1.5rem;">
+                        <iframe class="video-iframe" 
+                                src="https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&fs=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1" 
+                                title="${video.title}"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div>
+                        <div style="margin-bottom: 1rem;">
+                            <span class="difficulty-badge difficulty-${video.difficulty}">${video.difficulty}</span>
+                            <span style="margin-left: 1rem; color: rgba(255,255,255,0.7);">${video.duration}</span>
+                        </div>
+                        <p style="margin-bottom: 1.5rem;">${video.description}</p>
+                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 1rem;">
+                            <h4 style="color: white; margin-bottom: 0.5rem;">Benefits:</h4>
+                            <ul style="color: rgba(255,255,255,0.8); padding-left: 1rem;">
+                                <li>Improved flexibility and strength</li>
+                                <li>Enhanced mental focus and clarity</li>
+                                <li>Better posture and alignment</li>
+                                <li>Reduced stress and anxiety</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                modal.classList.add('active');
+            }
+
+            setupModal() {
+                const modal = document.getElementById('videoModal');
+                const closeBtn = document.getElementById('modalClose');
+                
+                const closeModal = () => {
+                    modal.classList.remove('active');
+                    // Stop video playback by clearing modal content after a delay
+                    setTimeout(() => {
+                        const modalBody = document.getElementById('modalBody');
+                        const iframe = modalBody.querySelector('iframe');
+                        if (iframe) {
+                            iframe.src = iframe.src; // Reload iframe to stop video
+                        }
+                    }, 300);
+                };
+                
+                closeBtn.addEventListener('click', closeModal);
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        closeModal();
+                    }
+                });
+            }
+
+
+            openEventRegistration(eventType) {
+                if (!authManager.isAuthenticated()) {
+                    showLoginModal();
+                    return;
+                }
+                
+                const eventModal = document.getElementById('eventModal');
+                const eventModalTitle = document.getElementById('eventModalTitle');
+                
+                const eventTitles = {
+                    'workshop': 'NITK Yoga Workshop Registration',
+                    'retreat': 'Wellness Retreat Registration',
+                    'training': 'Teacher Training Registration'
+                };
+                
+                eventModalTitle.textContent = eventTitles[eventType] || 'Event Registration';
+                eventModal.classList.add('active');
+            }
+
+            openWebinarRegistration(webinarType) {
+                if (!authManager.isAuthenticated()) {
+                    showLoginModal();
+                    return;
+                }
+                
+                const webinarModal = document.getElementById('webinarModal');
+                const webinarModalTitle = document.getElementById('webinarModalTitle');
+                
+                const webinarTitles = {
+                    'morning': 'Morning Meditation - Live Session',
+                    'philosophy': 'Yoga Philosophy Series Registration',
+                    'expert': 'Expert Guest Session Registration'
+                };
+                
+                webinarModalTitle.textContent = webinarTitles[webinarType] || 'Webinar Registration';
+                webinarModal.classList.add('active');
+            }
+
+            setupEventRegistration() {
+                const eventModal = document.getElementById('eventModal');
+                const eventCloseBtn = document.getElementById('eventModalClose');
+                const eventForm = document.getElementById('eventRegistrationForm');
+                
+                // Close modal events
+                eventCloseBtn.addEventListener('click', () => {
+                    eventModal.classList.remove('active');
+                });
+                
+                eventModal.addEventListener('click', (e) => {
+                    if (e.target === eventModal) {
+                        eventModal.classList.remove('active');
+                    }
+                });
+                
+                // Form submission
+                eventForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const formData = {
+                        name: document.getElementById('eventName').value,
+                        email: document.getElementById('eventEmail').value,
+                        phone: document.getElementById('eventPhone').value,
+                        level: document.getElementById('eventLevel').value,
+                        requirements: document.getElementById('eventRequirements').value
+                    };
+                    
+                    // Show loading
+                    const submitBtn = eventForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>Registering...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        alert('Thank you for registering! You will receive a confirmation email shortly.');
+                        eventForm.reset();
+                        eventModal.classList.remove('active');
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            }
+
+            setupWebinarRegistration() {
+                const webinarModal = document.getElementById('webinarModal');
+                const webinarCloseBtn = document.getElementById('webinarModalClose');
+                const webinarForm = document.getElementById('webinarRegistrationForm');
+                
+                // Close modal events
+                webinarCloseBtn.addEventListener('click', () => {
+                    webinarModal.classList.remove('active');
+                });
+                
+                webinarModal.addEventListener('click', (e) => {
+                    if (e.target === webinarModal) {
+                        webinarModal.classList.remove('active');
+                    }
+                });
+                
+                // Form submission
+                webinarForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const formData = {
+                        name: document.getElementById('webinarName').value,
+                        email: document.getElementById('webinarEmail').value,
+                        timezone: document.getElementById('webinarTimezone').value,
+                        reminders: document.getElementById('webinarReminders').checked,
+                        questions: document.getElementById('webinarQuestions').value
+                    };
+                    
+                    // Show loading
+                    const submitBtn = webinarForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>Registering...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        alert('Registration successful! Check your email for webinar access details.');
+                        webinarForm.reset();
+                        webinarModal.classList.remove('active');
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            }
+
+            setupAuthForms() {
+                // Login form
+                const loginForm = document.getElementById('loginForm');
+                const loginModal = document.getElementById('loginModal');
+                const loginClose = document.getElementById('loginModalClose');
+                
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+                    
+                    const result = await authManager.login(email, password);
+                    
+                    if (result.success) {
+                        loginModal.classList.remove('active');
+                        loginForm.reset();
+                        this.hideError('loginError');
+                    } else {
+                        this.showError('loginError', result.error);
+                    }
+                });
+                
+                loginClose.addEventListener('click', () => {
+                    loginModal.classList.remove('active');
+                    this.hideError('loginError');
+                });
+                
+                // Register form
+                const registerForm = document.getElementById('registerForm');
+                const registerModal = document.getElementById('registerModal');
+                const registerClose = document.getElementById('registerModalClose');
+                
+                registerForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const userData = {
+                        username: document.getElementById('registerUsername').value,
+                        email: document.getElementById('registerEmail').value,
+                        password: document.getElementById('registerPassword').value,
+                        fullName: document.getElementById('registerFullName').value,
+                        phone: document.getElementById('registerPhone').value || null,
+                        experienceLevel: document.getElementById('registerExperience').value
+                    };
+                    
+                    const result = await authManager.register(userData);
+                    
+                    if (result.success) {
+                        this.showSuccess('registerSuccess', 'Account created successfully! You are now logged in.');
+                        setTimeout(() => {
+                            registerModal.classList.remove('active');
+                            registerForm.reset();
+                            this.hideError('registerError');
+                            this.hideSuccess('registerSuccess');
+                        }, 2000);
+                    } else {
+                        this.showError('registerError', result.error);
+                    }
+                });
+                
+                registerClose.addEventListener('click', () => {
+                    registerModal.classList.remove('active');
+                    this.hideError('registerError');
+                    this.hideSuccess('registerSuccess');
+                });
+                
+                // Admin modal
+                const adminModal = document.getElementById('adminModal');
+                const adminClose = document.getElementById('adminModalClose');
+                
+                adminClose.addEventListener('click', () => {
+                    adminModal.classList.remove('active');
+                });
+            }
+            
+            showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            hideError(elementId) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.style.display = 'none';
+            }
+            
+            showSuccess(elementId, message) {
+                const successElement = document.getElementById(elementId);
+                successElement.textContent = message;
+                successElement.style.display = 'block';
+            }
+            
+            hideSuccess(elementId) {
+                const successElement = document.getElementById(elementId);
+                successElement.style.display = 'none';
+            }
+
+            setupScrollEffects() {
+                window.addEventListener('scroll', () => {
+                    const navbar = document.getElementById('navbar');
+                    const scrollY = window.scrollY;
+                    
+                    if (scrollY > 100) {
+                        navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+                        navbar.style.backdropFilter = 'blur(20px)';
+                    } else {
+                        navbar.style.background = 'rgba(255, 255, 255, 0.25)';
+                        navbar.style.backdropFilter = 'blur(10px)';
+                    }
+                });
+            }
+
+            async loadEvents() {
+                try {
+                    const response = await fetch('/api/events');
+                    const events = await response.json();
+                    this.renderEvents(events);
+                } catch (error) {
+                    console.error('Failed to load events:', error);
+                    this.renderEvents([]);
+                }
+            }
+
+            renderEvents(events) {
+                // Hide loading spinner
+                const loadingSpinner = document.getElementById('eventsLoadingSpinner');
+                if (loadingSpinner) {
+                    loadingSpinner.style.display = 'none';
+                }
+                
+                if (this.eventsSlider) {
+                    this.eventsSlider.clearSlides();
+                }
+
+                if (events.length === 0) {
+                    // Show no events message
+                    const noEventsMessage = document.createElement('div');
+                    noEventsMessage.innerHTML = '<p style="color: white; text-align: center; padding: 2rem;">No upcoming events found.</p>';
+                    if (this.eventsSlider) {
+                        this.eventsSlider.addSlide(noEventsMessage);
+                    }
+                    return;
+                }
+
+                events.forEach(event => {
+                    const eventCard = this.createEventCard(event);
+                    if (this.eventsSlider) {
+                        this.eventsSlider.addSlide(eventCard);
+                    }
+                });
+            }
+
+            createEventCard(event) {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const formattedStartDate = new Date(event.start_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                const formattedEndDate = event.end_date ? new Date(event.end_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+                const dateRange = formattedEndDate ? `${formattedStartDate} - ${formattedEndDate}` : formattedStartDate;
+                
+                // Format time from 24-hour to 12-hour format
+                let timeFormatted = event.start_time;
+                if (event.start_time && event.start_time.includes(':')) {
+                    timeFormatted = new Date(`2000-01-01 ${event.start_time}`).toLocaleTimeString('en-US', {
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                }
+
+                card.innerHTML = `
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="feature-title">${event.title}</h3>
+                    <p class="feature-description">${event.description}</p>
+                    <div style="margin-top: 1rem; color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                        <p><i class="fas fa-calendar"></i> ${dateRange}</p>
+                        <p><i class="fas fa-clock"></i> ${timeFormatted}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                        ${event.registration_fee ? `<p><i class="fas fa-rupee-sign"></i> ₹${event.registration_fee}</p>` : ''}
+                    </div>
+                    <button class="btn btn-primary" onclick="app.openEventRegistration('${event.event_type}')" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>
+                        Register Now
+                    </button>
+                `;
+                return card;
+            }
+            
+            async loadWebinars() {
+                try {
+                    const response = await fetch('/api/webinars');
+                    const webinars = await response.json();
+                    this.renderWebinars(webinars);
+                } catch (error) {
+                    console.error('Failed to load webinars:', error);
+                    this.renderWebinars([]);
+                }
+            }
+            
+            renderWebinars(webinars) {
+                // Hide loading spinner
+                const loadingSpinner = document.getElementById('webinarsLoadingSpinner');
+                if (loadingSpinner) {
+                    loadingSpinner.style.display = 'none';
+                }
+                
+                if (this.webinarsSlider) {
+                    this.webinarsSlider.clearSlides();
+                }
+
+                if (webinars.length === 0) {
+                    // Show no webinars message
+                    const noWebinarsMessage = document.createElement('div');
+                    noWebinarsMessage.innerHTML = '<p style="color: white; text-align: center; padding: 2rem;">No upcoming webinars found.</p>';
+                    if (this.webinarsSlider) {
+                        this.webinarsSlider.addSlide(noWebinarsMessage);
+                    }
+                    return;
+                }
+
+                webinars.forEach(webinar => {
+                    const webinarCard = this.createWebinarCard(webinar);
+                    if (this.webinarsSlider) {
+                        this.webinarsSlider.addSlide(webinarCard);
+                    }
+                });
+            }
+            
+            createWebinarCard(webinar) {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const formattedDate = new Date(webinar.session_date).toLocaleDateString('en-US', { 
+                    weekday: 'long',
+                    month: 'long', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                
+                // Format time from 24-hour to 12-hour format
+                const timeFormatted = new Date(`2000-01-01 ${webinar.session_time}`).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                
+                const duration = webinar.duration_minutes || webinar.duration || 60;
+                const instructor = webinar.instructor_name || webinar.instructor || 'TBA';
+
+                card.innerHTML = `
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="feature-title">${webinar.title}</h3>
+                    <p class="feature-description">${webinar.description}</p>
+                    <div style="margin-top: 1rem; color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                        <p><i class="fas fa-calendar"></i> ${formattedDate}</p>
+                        <p><i class="fas fa-clock"></i> ${timeFormatted} (${duration} mins)</p>
+                        <p><i class="fas fa-user"></i> ${instructor}</p>
+                        <span class="difficulty-badge difficulty-${webinar.webinar_type}" style="margin-top: 0.5rem; display: inline-block;">${webinar.webinar_type.toUpperCase()}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="app.openWebinarRegistration('${webinar.webinar_type}')" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-video" style="margin-right: 0.5rem;"></i>
+                        Join Webinar
+                    </button>
+                `;
+                return card;
+            }
+            
+            setupSliders() {
+                // Initialize events slider
+                this.eventsSlider = new Slider('eventsSlider', {
+                    wrapper: 'eventsWrapper',
+                    prevBtn: 'eventsPrevBtn',
+                    nextBtn: 'eventsNextBtn',
+                    dotsContainer: 'eventsDots'
+                });
+                
+                // Initialize webinars slider
+                this.webinarsSlider = new Slider('webinarsSlider', {
+                    wrapper: 'webinarsWrapper',
+                    prevBtn: 'webinarsPrevBtn',
+                    nextBtn: 'webinarsNextBtn',
+                    dotsContainer: 'webinarsDots'
+                });
+            }
+        }
+
+        // Global functions for authentication
+        function showLoginModal() {
+            console.log('showLoginModal called');
+            const modal = document.getElementById('loginModal');
+            if (modal) {
+                modal.classList.add('active');
+                console.log('Login modal should now be visible');
+            } else {
+                console.error('Login modal not found!');
+            }
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function showRegisterModal() {
+            console.log('showRegisterModal called');
+            const modal = document.getElementById('registerModal');
+            if (modal) {
+                modal.classList.add('active');
+                console.log('Register modal should now be visible');
+            } else {
+                console.error('Register modal not found!');
+            }
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function showAdminDashboard() {
+            if (authManager.isAdmin()) {
+                document.getElementById('adminModal').classList.add('active');
+                loadAdminData();
+            }
+        }
+        
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function closeUserDropdown() {
+            document.getElementById('userDropdown').style.display = 'none';
+        }
+        
+        // Load admin dashboard data
+        async function loadAdminData() {
+            const result = await authManager.getDashboardStats();
+            if (result.success) {
+                const statsGrid = document.querySelector('.admin-stats-grid');
+                const stats = result.data;
+                
+                statsGrid.innerHTML = `
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Total Users</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--primary-400); margin: 0;">${stats.total_users}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Active Events</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--secondary-500); margin: 0;">${stats.active_events}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Active Webinars</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--accent-500); margin: 0;">${stats.active_webinars}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Event Registrations</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: #10b981; margin: 0;">${stats.total_event_registrations}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Webinar Registrations</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: #f59e0b; margin: 0;">${stats.total_webinar_registrations}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">New Feedback</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: #8b5cf6; margin: 0;">${stats.new_feedback || 0}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Pending Issues</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: #ef4444; margin: 0;">${stats.pending_feedback || 0}</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Contact Messages</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: #06b6d4; margin: 0;">${stats.new_messages}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Admin Dashboard Functions
+        function setupAdminDashboard() {
+            // Tab switching
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tabName = e.target.dataset.tab;
+                    switchAdminTab(tabName);
+                });
+            });
+
+            // Event creation form
+            const eventForm = document.getElementById('createEventForm');
+            if (eventForm) {
+                eventForm.addEventListener('submit', handleEventCreation);
+            }
+
+            // Webinar creation form
+            const webinarForm = document.getElementById('createWebinarForm');
+            if (webinarForm) {
+                webinarForm.addEventListener('submit', handleWebinarCreation);
+            }
+
+            // Filter buttons for registrations
+            document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const filter = e.target.dataset.filter;
+                    filterRegistrations(filter);
+                    
+                    // Update button states
+                    document.querySelectorAll('.admin-filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.style.color = 'rgba(255,255,255,0.7)';
+                    });
+                    e.target.classList.add('active');
+                    e.target.style.color = 'white';
+                });
+            });
+            
+            // Filter buttons for feedback
+            document.querySelectorAll('.feedback-filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const filter = e.target.dataset.filter;
+                    loadFeedback(filter);
+                    
+                    // Update button states
+                    document.querySelectorAll('.feedback-filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.style.color = 'rgba(255,255,255,0.7)';
+                    });
+                    e.target.classList.add('active');
+                    e.target.style.color = 'white';
+                });
+            });
+        }
+
+        function switchAdminTab(tabName) {
+            // Hide all tab panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.style.display = 'none';
+            });
+
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName + 'Tab');
+            if (selectedTab) {
+                selectedTab.style.display = 'block';
+            }
+
+            // Update tab button styles
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.borderBottomColor = 'transparent';
+                btn.style.color = 'rgba(255,255,255,0.7)';
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.borderBottomColor = '#6366f1';
+                activeBtn.style.color = 'white';
+            }
+
+            // Load data for specific tabs
+            if (tabName === 'registrations') {
+                loadRegistrations();
+            } else if (tabName === 'feedback') {
+                loadFeedback();
+            }
+        }
+
+        async function handleEventCreation(e) {
+            e.preventDefault();
+            
+            const eventData = {
+                title: document.getElementById('eventTitle').value,
+                eventType: document.getElementById('eventType').value,
+                description: document.getElementById('eventDescription').value,
+                startDate: document.getElementById('eventStartDate').value,
+                endDate: document.getElementById('eventEndDate').value || null,
+                startTime: document.getElementById('eventStartTime').value,
+                endTime: document.getElementById('eventEndTime').value || null,
+                location: document.getElementById('eventLocation').value,
+                maxParticipants: parseInt(document.getElementById('eventMaxParticipants').value),
+                registrationFee: parseFloat(document.getElementById('eventFee').value) || 0,
+                status: document.getElementById('eventStatus').value || 'active',
+                requirements: document.getElementById('eventRequirements').value || null
+            };
+
+            try {
+                const result = await authManager.createEvent(eventData);
+                
+                if (result.success) {
+                    document.getElementById('eventCreateSuccess').textContent = 'Event created successfully!';
+                    document.getElementById('eventCreateSuccess').style.display = 'block';
+                    document.getElementById('eventCreateError').style.display = 'none';
+                    document.getElementById('createEventForm').reset();
+                    
+                    // Refresh stats
+                    setTimeout(() => {
+                        loadAdminData();
+                        document.getElementById('eventCreateSuccess').style.display = 'none';
+                    }, 3000);
+                } else {
+                    document.getElementById('eventCreateError').textContent = result.error || 'Failed to create event';
+                    document.getElementById('eventCreateError').style.display = 'block';
+                    document.getElementById('eventCreateSuccess').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Event creation error:', error);
+                document.getElementById('eventCreateError').textContent = 'Network error occurred';
+                document.getElementById('eventCreateError').style.display = 'block';
+            }
+        }
+
+        async function handleWebinarCreation(e) {
+            e.preventDefault();
+            
+            const webinarData = {
+                title: document.getElementById('webinarTitle').value,
+                webinarType: document.getElementById('webinarType').value,
+                description: document.getElementById('webinarDescription').value,
+                sessionDate: document.getElementById('webinarDate').value,
+                sessionTime: document.getElementById('webinarTime').value,
+                durationMinutes: parseInt(document.getElementById('webinarDuration').value),
+                timezone: document.getElementById('webinarTimezone').value || 'IST',
+                meetingLink: document.getElementById('webinarMeetingLink').value || null,
+                maxParticipants: parseInt(document.getElementById('webinarMaxParticipants').value),
+                instructorName: document.getElementById('webinarInstructor').value,
+                instructorBio: document.getElementById('webinarInstructorBio').value || null,
+                status: document.getElementById('webinarStatus').value || 'scheduled'
+            };
+
+            try {
+                const result = await authManager.createWebinar(webinarData);
+                
+                if (result.success) {
+                    document.getElementById('webinarCreateSuccess').textContent = 'Webinar created successfully!';
+                    document.getElementById('webinarCreateSuccess').style.display = 'block';
+                    document.getElementById('webinarCreateError').style.display = 'none';
+                    document.getElementById('createWebinarForm').reset();
+                    
+                    // Refresh stats and webinars list
+                    setTimeout(() => {
+                        loadAdminData();
+                        loadWebinars();
+                        document.getElementById('webinarCreateSuccess').style.display = 'none';
+                    }, 3000);
+                } else {
+                    document.getElementById('webinarCreateError').textContent = result.error || 'Failed to create webinar';
+                    document.getElementById('webinarCreateError').style.display = 'block';
+                    document.getElementById('webinarCreateSuccess').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Webinar creation error:', error);
+                document.getElementById('webinarCreateError').textContent = 'Network error occurred';
+                document.getElementById('webinarCreateError').style.display = 'block';
+            }
+        }
+
+        async function loadRegistrations() {
+            const registrationsList = document.getElementById('registrationsList');
+            registrationsList.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;"><i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>Loading registrations...</div>';
+            
+            try {
+                const result = await authManager.getRegistrations();
+                
+                if (result.success && result.data) {
+                    displayRegistrations(result.data);
+                } else {
+                    registrationsList.innerHTML = '<div style="text-align: center; color: rgba(255,68,68,0.8); padding: 2rem;">Failed to load registrations</div>';
+                }
+            } catch (error) {
+                console.error('Load registrations error:', error);
+                registrationsList.innerHTML = '<div style="text-align: center; color: rgba(255,68,68,0.8); padding: 2rem;">Network error occurred</div>';
+            }
+        }
+
+        function displayRegistrations(data) {
+            const registrationsList = document.getElementById('registrationsList');
+            
+            if (!data.eventRegistrations && !data.webinarRegistrations) {
+                registrationsList.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;">No registrations found</div>';
+                return;
+            }
+
+            let html = '';
+
+            // Event registrations
+            if (data.eventRegistrations && data.eventRegistrations.length > 0) {
+                html += '<h5 style="color: white; margin-bottom: 1rem;"><i class="fas fa-calendar-check" style="margin-right: 0.5rem;"></i>Event Registrations</h5>';
+                data.eventRegistrations.forEach(reg => {
+                    html += `
+                        <div class="card registration-card" data-type="events" style="margin-bottom: 1rem; padding: 1rem;">
+                            <div style="display: flex; justify-content: between; align-items: center;">
+                                <div style="flex: 1;">
+                                    <h6 style="color: white; margin: 0 0 0.5rem 0;">${reg.event_title || 'Event'}</h6>
+                                    <p style="color: rgba(255,255,255,0.8); margin: 0 0 0.5rem 0;"><strong>Participant:</strong> ${reg.user_name}</p>
+                                    <p style="color: rgba(255,255,255,0.6); margin: 0; font-size: 0.9rem;">Registered: ${new Date(reg.registration_date).toLocaleDateString()}</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span class="badge" style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.8rem;">${reg.experience_level}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Webinar registrations
+            if (data.webinarRegistrations && data.webinarRegistrations.length > 0) {
+                html += '<h5 style="color: white; margin: 2rem 0 1rem 0;"><i class="fas fa-video" style="margin-right: 0.5rem;"></i>Webinar Registrations</h5>';
+                data.webinarRegistrations.forEach(reg => {
+                    html += `
+                        <div class="card registration-card" data-type="webinars" style="margin-bottom: 1rem; padding: 1rem;">
+                            <div style="display: flex; justify-content: between; align-items: center;">
+                                <div style="flex: 1;">
+                                    <h6 style="color: white; margin: 0 0 0.5rem 0;">${reg.webinar_title || 'Webinar'}</h6>
+                                    <p style="color: rgba(255,255,255,0.8); margin: 0 0 0.5rem 0;"><strong>Participant:</strong> ${reg.user_name}</p>
+                                    <p style="color: rgba(255,255,255,0.6); margin: 0; font-size: 0.9rem;">Registered: ${new Date(reg.registration_date).toLocaleDateString()} | ${reg.timezone}</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span class="badge" style="background: #6366f1; color: white; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.8rem;">Webinar</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            registrationsList.innerHTML = html || '<div style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;">No registrations found</div>';
+        }
+
+        function filterRegistrations(filter) {
+            const cards = document.querySelectorAll('.registration-card');
+            
+            cards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const cardType = card.dataset.type;
+                    card.style.display = cardType === filter ? 'block' : 'none';
+                }
+            });
+        }
+
+        function refreshRegistrations() {
+            loadRegistrations();
+        }
+        
+        // Feedback Management Functions
+        async function loadFeedback(filter = 'all') {
+            const feedbackList = document.getElementById('feedbackList');
+            feedbackList.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;"><i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>Loading feedback...</div>';
+            
+            try {
+                let url = '/api/admin/feedback';
+                const params = new URLSearchParams();
+                
+                if (filter === 'new') params.append('status', 'new');
+                else if (filter === 'high') params.append('priority', 'high');
+                else if (filter === 'complaint') params.append('subject', 'complaint');
+                else if (filter === 'resolved') params.append('status', 'resolved');
+                
+                if (params.toString()) url += '?' + params.toString();
+                
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                if (!response.ok) throw new Error('Failed to fetch feedback');
+                
+                const feedback = await response.json();
+                displayFeedback(feedback);
+            } catch (error) {
+                console.error('Load feedback error:', error);
+                feedbackList.innerHTML = '<div style="text-align: center; color: rgba(255,68,68,0.8); padding: 2rem;">Failed to load feedback</div>';
+            }
+        }
+        
+        function displayFeedback(feedback) {
+            const feedbackList = document.getElementById('feedbackList');
+            
+            if (!feedback || feedback.length === 0) {
+                feedbackList.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;">No feedback found</div>';
+                return;
+            }
+            
+            const html = feedback.map(item => {
+                const priorityColors = {
+                    low: '#10b981',
+                    medium: '#f59e0b',
+                    high: '#ef4444',
+                    urgent: '#dc2626'
+                };
+                
+                const statusColors = {
+                    new: '#8b5cf6',
+                    in_progress: '#f59e0b',
+                    resolved: '#10b981',
+                    closed: '#6b7280'
+                };
+                
+                const subjectIcons = {
+                    general: 'fas fa-info-circle',
+                    membership: 'fas fa-user-plus',
+                    events: 'fas fa-calendar-alt',
+                    feedback: 'fas fa-thumbs-up',
+                    complaint: 'fas fa-exclamation-triangle',
+                    suggestion: 'fas fa-lightbulb',
+                    other: 'fas fa-question-circle'
+                };
+                
+                return `
+                    <div class="card feedback-item" style="margin-bottom: 1rem; padding: 1.5rem;" data-id="${item.id}">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <i class="${subjectIcons[item.subject] || 'fas fa-question-circle'}" style="color: var(--primary-400);"></i>
+                                    <h6 style="color: white; margin: 0; text-transform: capitalize;">${item.subject}</h6>
+                                    <span class="badge" style="background: ${priorityColors[item.priority]}; color: white; padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.7rem; text-transform: uppercase;">${item.priority}</span>
+                                </div>
+                                <p style="color: rgba(255,255,255,0.9); margin: 0 0 0.5rem 0; font-weight: 600;">${item.name} (${item.email})</p>
+                                ${item.phone ? `<p style="color: rgba(255,255,255,0.7); margin: 0 0 0.5rem 0; font-size: 0.9rem;">📞 ${item.phone}</p>` : ''}
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="badge" style="background: ${statusColors[item.status]}; color: white; padding: 0.3rem 0.6rem; border-radius: 0.25rem; font-size: 0.8rem; text-transform: capitalize;">${item.status.replace('_', ' ')}</span>
+                                <p style="color: rgba(255,255,255,0.6); margin: 0.5rem 0 0 0; font-size: 0.8rem;">${new Date(item.created_at).toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                            <p style="color: rgba(255,255,255,0.9); margin: 0; line-height: 1.5;">${item.message}</p>
+                        </div>
+                        
+                        ${item.admin_notes ? `
+                            <div style="background: rgba(99,102,241,0.1); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 3px solid var(--primary-500);">
+                                <h6 style="color: var(--primary-400); margin: 0 0 0.5rem 0; font-size: 0.9rem;">Admin Notes:</h6>
+                                <p style="color: rgba(255,255,255,0.9); margin: 0; font-size: 0.9rem;">${item.admin_notes}</p>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            ${item.status !== 'resolved' && item.status !== 'closed' ? `
+                                <button class="btn btn-sm" style="background: #10b981; color: white; padding: 0.4rem 0.8rem;" onclick="updateFeedbackStatus(${item.id}, 'resolved')">
+                                    <i class="fas fa-check" style="margin-right: 0.3rem;"></i>Mark Resolved
+                                </button>
+                            ` : ''}
+                            ${item.status === 'new' ? `
+                                <button class="btn btn-sm" style="background: #f59e0b; color: white; padding: 0.4rem 0.8rem;" onclick="updateFeedbackStatus(${item.id}, 'in_progress')">
+                                    <i class="fas fa-play" style="margin-right: 0.3rem;"></i>In Progress
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-sm" style="background: #6366f1; color: white; padding: 0.4rem 0.8rem;" onclick="showFeedbackDetails(${item.id})">
+                                <i class="fas fa-edit" style="margin-right: 0.3rem;"></i>Edit
+                            </button>
+                            ${item.priority !== 'high' && item.subject === 'complaint' ? `
+                                <button class="btn btn-sm" style="background: #ef4444; color: white; padding: 0.4rem 0.8rem;" onclick="updateFeedbackPriority(${item.id}, 'high')">
+                                    <i class="fas fa-exclamation-triangle" style="margin-right: 0.3rem;"></i>High Priority
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            feedbackList.innerHTML = html;
+        }
+        
+        async function updateFeedbackStatus(id, status) {
+            try {
+                const response = await fetch(`/api/admin/feedback/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    loadFeedback(); // Refresh the list
+                    loadAdminData(); // Refresh stats
+                } else {
+                    alert('Failed to update feedback status');
+                }
+            } catch (error) {
+                console.error('Update feedback status error:', error);
+                alert('Network error occurred');
+            }
+        }
+        
+        async function updateFeedbackPriority(id, priority) {
+            try {
+                const response = await fetch(`/api/admin/feedback/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({ priority })
+                });
+                
+                if (response.ok) {
+                    loadFeedback(); // Refresh the list
+                    loadAdminData(); // Refresh stats
+                } else {
+                    alert('Failed to update feedback priority');
+                }
+            } catch (error) {
+                console.error('Update feedback priority error:', error);
+                alert('Network error occurred');
+            }
+        }
+        
+        function showFeedbackDetails(id) {
+            // This would open a modal for editing feedback details
+            const notes = prompt('Add admin notes (optional):');
+            if (notes !== null) {
+                updateFeedbackNotes(id, notes);
+            }
+        }
+        
+        async function updateFeedbackNotes(id, notes) {
+            try {
+                const response = await fetch(`/api/admin/feedback/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({ admin_notes: notes })
+                });
+                
+                if (response.ok) {
+                    loadFeedback(); // Refresh the list
+                } else {
+                    alert('Failed to update admin notes');
+                }
+            } catch (error) {
+                console.error('Update admin notes error:', error);
+                alert('Network error occurred');
+            }
+        }
+        
+        function refreshFeedback() {
+            loadFeedback();
+        }
+
+        // Load webinars from the server and display them
+        async function loadWebinars() {
+            const container = document.getElementById('webinarsContainer');
+            const spinner = document.getElementById('webinarsLoadingSpinner');
+            
+            try {
+                const response = await fetch('/api/webinars');
+                if (!response.ok) throw new Error('Failed to fetch webinars');
+                
+                const webinars = await response.json();
+                container.innerHTML = ''; // Clear the container
+                
+                webinars.forEach(webinar => {
+                    const card = createWebinarCard(webinar);
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading webinars:', error);
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,68,68,0.8); padding: 2rem;">Failed to load webinars</div>';
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        function createWebinarCard(webinar) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const formattedDate = new Date(webinar.session_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            const formattedTime = webinar.session_time.slice(0, 5); // Convert "HH:mm:ss" to "HH:mm"
+
+            // Pick gradient colors based on webinar type
+            const gradientColors = {
+                'live': ['#ef4444', '#f97316'],
+                'recorded': ['#10b981', '#059669'],
+                'series': ['#8b5cf6', '#7c3aed']
+            };
+            const colors = gradientColors[webinar.webinar_type] || ['#6366f1', '#4f46e5'];
+
+            card.innerHTML = `
+                <div class="feature-icon" style="background: linear-gradient(45deg, ${colors[0]}, ${colors[1]});">
+                    <i class="fas ${webinar.webinar_type === 'live' ? 'fa-video' : webinar.webinar_type === 'recorded' ? 'fa-play' : 'fa-book-open'}"></i>
+                </div>
+                <h3 class="feature-title">${webinar.title}</h3>
+                <p class="feature-description">${webinar.description}</p>
+                <div style="margin-top: 1rem; color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                    ${webinar.webinar_type === 'live' ? 
+                        `<p><i class="fas fa-broadcast-tower"></i> <span style="color: #ef4444;">LIVE</span></p>` : ''}
+                    <p><i class="fas fa-calendar"></i> ${formattedDate}</p>
+                    <p><i class="fas fa-clock"></i> ${formattedTime} (${webinar.duration_minutes} min)</p>
+                    <p><i class="fas fa-users"></i> ${webinar.current_participants}/${webinar.max_participants} registered</p>
+                    ${webinar.instructor_name ? 
+                        `<p><i class="fas fa-chalkboard-teacher"></i> ${webinar.instructor_name}</p>` : ''}
+                </div>
+                <button class="btn btn-primary" onclick="app.openWebinarRegistration('${webinar.webinar_type}')" style="margin-top: 1rem; width: 100%;">
+                    <i class="fas ${webinar.webinar_type === 'live' ? 'fa-play-circle' : 'fa-calendar-plus'}" style="margin-right: 0.5rem;"></i>
+                    ${webinar.webinar_type === 'live' ? 'Join Live' : 'Register'}
+                </button>
+            `;
+            return card;
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new ModernYogaApp();
+            
+            // Initialize admin dashboard
+            setupAdminDashboard();
+            
+            // Load webinars
+            loadWebinars();
+            
+            // Update UI after auth manager is ready
+            setTimeout(() => {
+                if (window.authManager) {
+                    authManager.updateUI();
+                }
+            }, 100);
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); padding: 3rem 0; margin-top: 5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <i class="fas fa-university" style="font-size: 2rem; margin-right: 1rem; background: linear-gradient(45deg, var(--primary-400), var(--secondary-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 style="color: white; font-weight: 600; font-size: 1.2rem;">Yoga Club NITK</h3>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6;">Official Yoga Club of National Institute of Technology Karnataka, Surathkal. Promoting wellness, mindfulness, and holistic development among students and faculty.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; font-weight: 600; margin-bottom: 1rem;">Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="#home" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'">Home</a>
+                        <a href="#events" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'">Events</a>
+                        <a href="#webinars" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'">Webinars</a>
+                        <a href="#tutorials" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'">Tutorials</a>
+                        <a href="#team" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'">Team</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; font-weight: 600; margin-bottom: 1rem;">Contact Info</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <p style="color: rgba(255, 255, 255, 0.8); margin: 0;"><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>NITK Campus, Surathkal, Karnataka</p>
+                        <p style="color: rgba(255, 255, 255, 0.8); margin: 0;"><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>yogaclub@nitk.edu.in</p>
+                        <p style="color: rgba(255, 255, 255, 0.8); margin: 0;"><i class="fas fa-phone" style="margin-right: 0.5rem;"></i>+91-824-2474000</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; font-weight: 600; margin-bottom: 1rem;">Follow Us</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: rgba(255, 255, 255, 0.8); font-size: 1.5rem; transition: all 0.3s;" onmouseover="this.style.color='#1877f2'; this.style.transform='translateY(-2px)'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'; this.style.transform='translateY(0)'"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: rgba(255, 255, 255, 0.8); font-size: 1.5rem; transition: all 0.3s;" onmouseover="this.style.color='#1da1f2'; this.style.transform='translateY(-2px)'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'; this.style.transform='translateY(0)'"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: rgba(255, 255, 255, 0.8); font-size: 1.5rem; transition: all 0.3s;" onmouseover="this.style.color='#e4405f'; this.style.transform='translateY(-2px)'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'; this.style.transform='translateY(0)'"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: rgba(255, 255, 255, 0.8); font-size: 1.5rem; transition: all 0.3s;" onmouseover="this.style.color='#ff0000'; this.style.transform='translateY(-2px)'" onmouseout="this.style.color='rgba(255, 255, 255, 0.8)'; this.style.transform='translateY(0)'"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; text-align: center;">
+                <p style="color: rgba(255, 255, 255, 0.6); margin: 0;">© 2024 Yoga Club NITK. All rights reserved. | National Institute of Technology Karnataka</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

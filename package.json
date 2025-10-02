@@ -1,0 +1,53 @@
+{
+  "name": "yoga-club-nitk",
+  "version": "2.0.0",
+  "description": "Comprehensive Yoga Club management system for NIT Karnataka",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup": "node setup.js",
+    "client": "cd client && npm start",
+    "install-client": "cd client && npm install",
+    "build": "cd client && npm run build",
+    "dev:full": "concurrently \"npm run dev\" \"npm run client\"",
+    "setup-db": "mysql -u root -p yoga_club_nitk < database/schema.sql",
+    "populate-db": "mysql -u root -p yoga_club_nitk < database/sample_data.sql"
+  },
+  "keywords": [
+    "yoga",
+    "react",
+    "nodejs",
+    "express",
+    "modern",
+    "wellness"
+  ],
+  "author": "Yoga Club NITK Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "body-parser": "^1.20.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.6.2",
+    "express-validator": "^7.0.1",
+    "express-session": "^1.17.3",
+    "moment": "^2.29.4",
+    "dotenv": "^16.3.1",
+    "nodemailer": "^6.9.7",
+    "multer": "^1.4.5-lts.1",
+    "express-rate-limit": "^7.1.5",
+    "compression": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
